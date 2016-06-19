@@ -4,6 +4,7 @@ Note that traditional websites like blog, ecommerce, ... for simplicity, should 
 
 Both API let you store a new action from your vistor, specific action is from specific user or from new anonymous visitor.
 
+To see list of all action, please go to [https://app.meotrics.com/actiontype/appname](https://app.meotrics.com/actiontype/appname), replace appname with your appid.
 # JAVASCRIPT API
 Javascript API is the simplest and easiest way to send data from your site to Meotrics server.
 
@@ -26,15 +27,15 @@ To record an action, all you need is call `mt.track("actiontype", data);`
 ### Parameters
 | Parameter |      Descrioption| 
 |----------|-------------|
-| actiontype (*) |  Code string of action type. For  example `pageview`, `purchase`, `signup`, ... To see all defined action types in your site, please go to [action type manager](https://app.meotrics.com/{appid}/actiontype) |
+| actiontype (*) |  Code string of action type. For  example `pageview`, `purchase`, `register`, ... To see all defined action types in your site, please go to [action type manager](https://app.meotrics.com/{appid}/actiontype) |
 | data |  the data you want to keep track for later analysis process, for example, `productid`, `productname`.Meotrics has already included `url`, `timestampt`, `language`, `ip address`, `location`, `operating system`, `browser`, `device type` and `device name`. You only have to specific infomation which belong to the action itself. For examples: `{title: "Mainpage"}` or `{productname: "iPhone4", quantity: 2, price: 20}`. Note that `title`, `productname`, `quantity`, `price` are code names of properties, see [action type manager](http://app.meotrics.com/{appid}/actiontype)|
 
 ### Example
 Calling
 ```js
-mt.track("signup", {userid: "hv218"});
+mt.track("register", {userid: "hv218"});
 ```
-will track a signup action for user id `hv218`.
+will track a register action for user id `hv218`.
 
 Calling
 ```js
@@ -98,7 +99,7 @@ POST //api.meotrics.com/{appid}/track?_typeid=type&value=val
 |----|----|
 |{appid} (*) | Your site codename, for example `meotrics`, `speedyapply`|
 |userid | UserID of person did the action _in your internal site`. For example: `hv218`, `146`, ... For anonymous visitor, you can just omit the parameter |
-|_typeid (*) | Code of the action type. For example: `purchase`, `pageview`, `signup`, `like`, `rate` |
+|_typeid (*) | Code of the action type. For example: `purchase`, `pageview`, `register`, `like`, `rate` |
 |_ref |	Referrer to the website, for examples [http://google.com/search](http://google.com/search), [http://facebook.com](http://facebook.com) |
 | _scr | A string represent the client screen resolution. For examples: `1024x768`, `1366x768`
 | _url | The URL string in browser address bar. For example: `http://example.com?utm_source=43#section1`
@@ -111,10 +112,10 @@ http://api.meotrics.com/appid/track?userid=hv218&_type=purchase&productname=Son+
 This record that user `hv218` in your site have purchased product `Son Moi BLine` with amount is `500`, quantity is `2`, her screen resolution is `600x400`.
 
 ```
-http://api.meotrics.com/23D4EF7A1/track?_type=signup&userid=Panda
+http://api.meotrics.com/23D4EF7A1/track?_type=register&userid=Panda
 ```
 
-This record that user `Panda` has `signup` into your app.
+This record that user `Panda` has registered into your app.
 
 ## Provide person's information
 Whenever user provide his/her information, you can store it to the tracking data using the following API
