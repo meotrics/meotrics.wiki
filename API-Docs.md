@@ -32,19 +32,19 @@ To record an action, all you need is call `mt.track("actiontype", data);`
 ### Example
 Calling
 ```js
-mt.track("signup", {name: "Sea Cloud", age: 21, gender: Female});
+mt.track("signup", {userid: "hv218"});
 ```
-will track a signup action for user named "Sea Cloud".
+will track a signup action for user id `hv218`.
 
 Calling
 ```js
-mt.track("signup", {productname: "iPhone5", price: 500});
+mt.track("purchase", {productname: "iPhone5", price: 500});
 ```
-will track a purchase action, product that is purchased is "iphone5", price is 300. The person who did the action is already include in tracked data automatically.
+will track a purchase action, product that is purchased is `iphone5`, price is `300`. The person who did the action is already include in tracked data automatically.
 
 In real life situation, the calling code will look more like this
 ```php
-mt.track("signup", {productname: "<?php $productname ?>", price: <?=$productprice ?>);
+mt.track("purchase", {productname: "<?php $productname ?>", price: <?=$productprice ?>);
 ```
 `$productname` and `$productprice` will be replace by the real value automatically by your PHP interpreter. You don't have to type the calling code for every product purchase or every person sign up.
  
@@ -53,7 +53,7 @@ You can anytime, attach the current anonymous session to already existed user or
 ```js
 mt.info(userid);
 ```
-Generally, you call this function right after user has logged in
+*Generally, you should call this function right after user has logged in or sign up*
 
 Calling
 ```js
@@ -102,7 +102,7 @@ POST //api.meotrics.com/{appid}/track?_typeid=type&value=val
 |_ref |	Referrer to the website, for examples [http://google.com/search](http://google.com/search), [http://facebook.com](http://facebook.com) |
 | _scr | A string represent the client screen resolution. For examples: `1024x768`, `1366x768`
 | _url | The URL string in browser address bar. For example: `http://example.com?utm_source=43#section1`
-|Actiontype properties code, for example: `amountquantity`, `productid`, `productname`. Note: this parameter have no leading underscore (\_). In order to display in a report, its must exactly match the properties code defined along side with the action type. See defined action type in [http://app.meotrics.com/actiontype](http://app.meotrics.com/actiontype) | Property values|
+|Actiontype  list of *properties codes* and *its values* (not properties display name), for example: `amountquantity`, `productid`, `productname`. Note: this parameter have no leading underscore (\_). In order to display in a report, its must exactly match the properties code defined along side with the action type. See defined action type in [http://app.meotrics.com/actiontype](http://app.meotrics.com/actiontype) | Property values|
 
 ### Example
 ```
@@ -111,10 +111,10 @@ http://api.meotrics.com/appid/track?userid=hv218&_type=purchase&productname=Son+
 This record that user `hv218` in your site have purchased product `Son Moi BLine` with amount is `500`, quantity is `2`, her screen resolution is `600x400`.
 
 ```
-http://api.meotrics.com/23D4EF7A1/track?_type=signup&name=Panda&gender=Female
+http://api.meotrics.com/23D4EF7A1/track?_type=signup&userid=Panda
 ```
 
-This record that user hv218 has `signup` with name Panda, and her gender is female
+This record that user `Panda` has `signup` into your app.
 
 ## Provide person's information
 Whenever user provide his/her information, you can store it to the tracking data using the following API
