@@ -12,10 +12,8 @@ Note: This API is used for client-side (browser-side) javascript **only** and on
 
 ```html
 <!--BEGIN MEOTRICS TRACKING CODE -->
-<link href="//api.meotrics.com/$APPID$" rel="stylesheet" type="text/css"/>
-<script>var mt={appid:'$APPID$'}</script>
-<script id="mt$APPID$" src="//meotrics.com/mttrack.js"></script>
-<script src="//meotrics.com/mtend.js" defer async="true"></script>
+<link rel="stylesheet" href="//api.meotrics.com/$APPID$">
+<script id="meotrics29101992" src="//meotrics.com/mttrack.js"></script>
 <!--END MEOTRICS TRACKING CODE -->
 ```
 
