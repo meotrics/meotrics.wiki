@@ -26,7 +26,7 @@ To record an action, all you need is call `mt.track("actiontype", data);`
 | Parameter |      Descrioption| 
 |----------|-------------|
 | actiontype (*) |  Code string of action type. For  example `pageview`, `purchase`, `register`, ... To see all defined action types in your site, please go to [action type manager](https://app.meotrics.com/{appid}/actiontype) |
-| data |  the data you want to keep track for later analysis process, for example, `productid`, `productname`.Meotrics has already included `url`, `timestampt`, `language`, `ip address`, `location`, `operating system`, `browser`, `device type` and `device name`. You only have to specific infomation which belong to the action itself. For examples: `{title: "Mainpage"}` or `{productname: "iPhone4", quantity: 2, price: 20}`. Note that `title`, `productname`, `quantity`, `price` are code names of properties, see [action type manager](http://app.meotrics.com/{appid}/actiontype)|
+| data |  the data you want to keep track for later analysis process, for example, `pid`, `pname`.Meotrics has already included `url`, `timestampt`, `language`, `ip address`, `location`, `operating system`, `browser`, `device type` and `device name`. You only have to specific infomation which belong to the action itself. For examples: `{title: "Mainpage"}` or `{pname: "iPhone4", quantity: 2, price: 20}`. Note that `title`, `pname`, `quantity`, `price` are code names of properties, see [action type manager](http://app.meotrics.com/{appid}/actiontype)|
 
 ### Example
 Calling
@@ -37,13 +37,13 @@ will track a register action for user id `hv218`.
 
 Calling
 ```js
-mt.track("purchase", {productname: "iPhone5", price: 500});
+mt.track("purchase", {pname: "iPhone5", price: 500});
 ```
 will track a purchase action, product that is purchased is `iphone5`, price is `300`. The person who did the action is already include in tracked data automatically.
 
 In real life situation, the calling code will look more like this
 ```php
-mt.track("purchase", {productname: "<?php $productname ?>", price: <?=$productprice ?>);
+mt.track("purchase", {pname: "<?php $productname ?>", price: <?=$productprice ?>);
 ```
 `$productname` and `$productprice` will be replace by the real value automatically by your PHP interpreter. You don't have to type the calling code for every product purchase or every person sign up.
  
@@ -75,7 +75,7 @@ http://api.meotrics.com/appid/track?_mtid=1234&_typeid=purchase&productname=Son+
 ```
 or
 ```sql
-http://api.meotrics.com/appid/track?userid=hv218&_typeid=purchase&productname=Son+Moi-BLine
+http://api.meotrics.com/appid/track?userid=hv218&_typeid=purchase&pname=Son+Moi-BLine
 ```
 
 You can lately attach mtid for userid by calling
@@ -101,11 +101,11 @@ POST //api.meotrics.com/{appid}/track?_typeid=type&value=val
 |_ref |	Referrer to the website, for examples [http://google.com/search](http://google.com/search), [http://facebook.com](http://facebook.com) |
 | _scr | A string represent the client screen resolution. For examples: `1024x768`, `1366x768`
 | _url | The URL string in browser address bar. For example: `http://example.com?utm_source=43#section1`
-|Actiontype  list of *properties codes* and *its values* (not properties display name), for example: `amountquantity`, `productid`, `productname`. Note: this parameter have no leading underscore (\_). In order to display in a report, its must exactly match the properties code defined along side with the action type. See defined action type in [http://app.meotrics.com/actiontype](http://app.meotrics.com/actiontype) | Property values|
+|Actiontype  list of *properties codes* and *its values* (not properties display name), for example: `amount`, `quantity`, `pid`, `pname`. Note: this parameter have no leading underscore (\_). In order to display in a report, its must exactly match the properties code defined along side with the action type. See defined action type in [http://app.meotrics.com/actiontype](http://app.meotrics.com/actiontype) | Property values|
 
 ### Example
 ```
-http://api.meotrics.com/appid/track?userid=hv218&_type=purchase&productname=Son+Moi-BLine&amount=500&quantity=2&sreenres=600x400
+http://api.meotrics.com/appid/track?userid=hv218&_type=purchase&pname=Son+Moi-BLine&amount=500&quantity=2&sreenres=600x400
 ```
 This record that user `hv218` in your site have purchased product `Son Moi BLine` with amount is `500`, quantity is `2`, her screen resolution is `600x400`.
 
